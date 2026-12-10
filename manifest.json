@@ -1,0 +1,324 @@
+{
+ "teamId": "team_lheVEKFU5zX8jyCahYLFQgXn",
+ "projectId": "prj_p12Ouk5yE3i7HW1diyfDpTVsKakR",
+ "projectName": "flats-porto-de-galinhas",
+ "source": "export of artifact flats-porto-de-galinhas v40 (new WhatsApp number + Google tag kept)",
+ "sourceSha1": "9e3c0ea2fe04e86581571b3452efcc30ce9c6aa5",
+ "files": [
+  {
+   "file": "index.html",
+   "sha": "454e03ebb00f818229ad875cc5fa5fc817d659d7",
+   "size": 133024
+  },
+  {
+   "file": "assets/img-001.jpg",
+   "sha": "b219f3f13cffb352c310b5d884818d623cc5fade",
+   "size": 417919
+  },
+  {
+   "file": "assets/img-002.png",
+   "sha": "80cae70fff508d78577c300e5ece7a4ab3273c81",
+   "size": 165703
+  },
+  {
+   "file": "assets/img-003.jpg",
+   "sha": "a4371cf65fc1c1306dfd277d0294818d41324640",
+   "size": 460313
+  },
+  {
+   "file": "assets/img-004.jpg",
+   "sha": "040604dda03c7d403679b123a206ee62ec0de231",
+   "size": 265825
+  },
+  {
+   "file": "assets/img-005.jpg",
+   "sha": "d7029260a72ace849b3023fad887c2fcfdd7a9e8",
+   "size": 175850
+  },
+  {
+   "file": "assets/img-006.jpg",
+   "sha": "21d7e3b8bb32f4e679859754df88fd6343d73ee1",
+   "size": 233844
+  },
+  {
+   "file": "assets/img-007.jpg",
+   "sha": "dc35720586f2f847e76947d4fff6c681ff27c6fc",
+   "size": 202409
+  },
+  {
+   "file": "assets/img-008.jpg",
+   "sha": "86b95c8cff8e63de1fa24bf082eeff14322bf710",
+   "size": 262348
+  },
+  {
+   "file": "assets/img-009.jpg",
+   "sha": "3a026dbea9f7b5973bcab69bc86ff4274c75aef8",
+   "size": 146794
+  },
+  {
+   "file": "assets/img-010.jpg",
+   "sha": "291d2636de9eaf16c7340aa0d0147ee9220a5fc3",
+   "size": 204078
+  },
+  {
+   "file": "assets/img-011.jpg",
+   "sha": "1a5d6fb59e0f73d10e5e6f5fd7298f2f67caac8c",
+   "size": 240985
+  },
+  {
+   "file": "assets/img-012.jpg",
+   "sha": "a9e750398f30483cc0c495b65cfff3f4bc190b11",
+   "size": 197148
+  },
+  {
+   "file": "assets/img-013.jpg",
+   "sha": "07006e342656977c8a0e4f99df05397145b20fc2",
+   "size": 205917
+  },
+  {
+   "file": "assets/img-014.jpg",
+   "sha": "d3cccb1c47b1336c2e4536e8f4e86e11c147c1a5",
+   "size": 172523
+  },
+  {
+   "file": "assets/img-015.jpg",
+   "sha": "d1adcd524a21bba91ef0d8eea660fa670220d2aa",
+   "size": 137989
+  },
+  {
+   "file": "assets/img-016.jpg",
+   "sha": "ba7af129ba0a7eb114a01b0c0b196927b3315e09",
+   "size": 363958
+  },
+  {
+   "file": "assets/img-017.jpg",
+   "sha": "dbd97eebc6c3d7d36b5fb2c7b617df6b402d714a",
+   "size": 267425
+  },
+  {
+   "file": "assets/img-018.jpg",
+   "sha": "58dcb689d73bb0e1a8d88c8492e9f87a5c83e7d7",
+   "size": 340882
+  },
+  {
+   "file": "assets/img-019.jpg",
+   "sha": "d2c54067f45b93b22f55008b8474d8a02519602a",
+   "size": 275971
+  },
+  {
+   "file": "assets/img-020.jpg",
+   "sha": "6d67a1d676080c1c41b81df1a6518067aaba980f",
+   "size": 156491
+  },
+  {
+   "file": "assets/img-021.jpg",
+   "sha": "e213768ad089586a0e43119932dd004b15b659ea",
+   "size": 204178
+  },
+  {
+   "file": "assets/img-022.jpg",
+   "sha": "78b5842760cf7ef42c79abcebea47f43be43a7ba",
+   "size": 238880
+  },
+  {
+   "file": "assets/img-023.jpg",
+   "sha": "f84b89006b9a1fabec1f87c8e671846863ccaf54",
+   "size": 198427
+  },
+  {
+   "file": "assets/img-024.jpg",
+   "sha": "43b2fb3c0d8c0b122a6be2cca7b3210b46de3bd7",
+   "size": 271101
+  },
+  {
+   "file": "assets/img-025.jpg",
+   "sha": "32b80ee036d737f9aab2d27985fe20d3422ffa66",
+   "size": 255839
+  },
+  {
+   "file": "assets/img-026.jpg",
+   "sha": "0b5e7c73456ee0a5b47678853da7c28e7b46b433",
+   "size": 297112
+  },
+  {
+   "file": "assets/img-027.jpg",
+   "sha": "4f307adbea1522ba6ce7bf04177aee7a6370ebba",
+   "size": 280405
+  },
+  {
+   "file": "assets/img-028.jpg",
+   "sha": "70a5739f7b8767aa6042e20833b7fadb63e2c467",
+   "size": 156812
+  },
+  {
+   "file": "assets/img-029.jpg",
+   "sha": "f482cd73f3c9f65e383adb9dfd42f08743eeb9cc",
+   "size": 155635
+  },
+  {
+   "file": "assets/img-030.jpg",
+   "sha": "fe1bd45d23b34cd181eb9503108af4cd8d22c193",
+   "size": 262957
+  },
+  {
+   "file": "assets/img-031.jpg",
+   "sha": "4c5c3eeb1906fbbf412c1e61ff9602b87b9e2500",
+   "size": 248728
+  },
+  {
+   "file": "assets/img-032.jpg",
+   "sha": "33b04d850775d019fb726b4b279d4cb6209c20d5",
+   "size": 201443
+  },
+  {
+   "file": "assets/img-033.jpg",
+   "sha": "6d55bf367147101d754cde67174b5f5537ea5a78",
+   "size": 168777
+  },
+  {
+   "file": "assets/img-034.jpg",
+   "sha": "e23d60a7f315e0b2340dafa6a0c7be7d98fb6d20",
+   "size": 520440
+  },
+  {
+   "file": "assets/img-035.jpg",
+   "sha": "3d2c748ccabcce3b7d79fb7dd85b979110fe6eb3",
+   "size": 258728
+  },
+  {
+   "file": "assets/img-036.jpg",
+   "sha": "7b04c7c539a11f16f12f1c2a930e5bc4241d5706",
+   "size": 290296
+  },
+  {
+   "file": "assets/img-037.jpg",
+   "sha": "d1636e6d6c32f32d3be6f72e3ee12b87f5c31147",
+   "size": 383478
+  },
+  {
+   "file": "assets/img-038.jpg",
+   "sha": "c2bff0892c044a24ff93fe07d8919051ad7b4e91",
+   "size": 374536
+  },
+  {
+   "file": "assets/img-039.jpg",
+   "sha": "2cfdcdce9c5bd6b5e6602aedc0d1ed3b918cecf1",
+   "size": 449281
+  },
+  {
+   "file": "assets/img-040.jpg",
+   "sha": "454be8b7016715afcd2f5be8fcc7b6b746ce0d3e",
+   "size": 268014
+  },
+  {
+   "file": "assets/img-041.jpg",
+   "sha": "ec36ab3a58803348203cf2d799695c595588f532",
+   "size": 342233
+  },
+  {
+   "file": "assets/img-042.jpg",
+   "sha": "d5d3eae69a7ded0c71680ee21426c24688546207",
+   "size": 228726
+  },
+  {
+   "file": "assets/img-043.jpg",
+   "sha": "a020bfc886a2f66344a5c1cf6c86af168a49dd5a",
+   "size": 204822
+  },
+  {
+   "file": "assets/img-044.jpg",
+   "sha": "55c580b7513478981dc6d0fd664abea01a3f9520",
+   "size": 415310
+  },
+  {
+   "file": "assets/img-045.jpg",
+   "sha": "50cdcde2497481f5f9550933f0abe2716e5a72bb",
+   "size": 269252
+  },
+  {
+   "file": "assets/img-046.jpg",
+   "sha": "38e76995e544fb19f43be34af28898b4a4d7ee04",
+   "size": 254824
+  },
+  {
+   "file": "assets/img-047.jpg",
+   "sha": "60a0519b0c75b34ee920a0f63699b041d74366b6",
+   "size": 288433
+  },
+  {
+   "file": "assets/img-048.jpg",
+   "sha": "ba88dfedec6810b669145cff9832c892b2a43216",
+   "size": 360872
+  },
+  {
+   "file": "assets/img-049.jpg",
+   "sha": "c1b5b5f48b0e9b2685f0775a84f14f18d20c5217",
+   "size": 283069
+  },
+  {
+   "file": "assets/img-050.jpg",
+   "sha": "763358e16ca6bcdd46bc64566ba80b86e529ddff",
+   "size": 457756
+  },
+  {
+   "file": "assets/img-051.jpg",
+   "sha": "05b08b370d0694d51762780e08ea26e7d2461698",
+   "size": 324001
+  },
+  {
+   "file": "assets/img-052.jpg",
+   "sha": "4f8e0e8c7eebd6151312bddf8e913641e1c8c3a7",
+   "size": 301577
+  },
+  {
+   "file": "assets/img-053.jpg",
+   "sha": "7bb81053d6001766c88da9a8d1c666e2cf23a082",
+   "size": 465857
+  },
+  {
+   "file": "assets/img-054.jpg",
+   "sha": "2c44187d1250379e561460c56b62167cc3f42f53",
+   "size": 426891
+  },
+  {
+   "file": "assets/img-055.jpg",
+   "sha": "46ddb6c491cbb6e60d0db81cfcf80b98ee510e2f",
+   "size": 271074
+  },
+  {
+   "file": "assets/img-056.jpg",
+   "sha": "1ab197ee0ecf74ae5581c506375c66e028ef6bfc",
+   "size": 267572
+  },
+  {
+   "file": "assets/img-057.jpg",
+   "sha": "b6c00e1f829440bf4b666296f5740ab37b59ab49",
+   "size": 464428
+  },
+  {
+   "file": "assets/img-058.jpg",
+   "sha": "f823fbd7c4e175cdd743bebba62c9eed394a0a61",
+   "size": 198628
+  },
+  {
+   "file": "assets/img-059.jpg",
+   "sha": "7e52bf639573799c69108d77b0199ae18315fab4",
+   "size": 292262
+  },
+  {
+   "file": "assets/img-060.jpg",
+   "sha": "330956f54631d8ef563ea8505ece86f97ff144a4",
+   "size": 334889
+  },
+  {
+   "file": "assets/img-061.jpg",
+   "sha": "243e90144365e9c98c3ee638a986a5542f76fdb0",
+   "size": 125013
+  },
+  {
+   "file": "assets/img-062.jpg",
+   "sha": "8537b009100a880d3d0d4ada1a4144809ff0c683",
+   "size": 244331
+  }
+ ]
+}

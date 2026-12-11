@@ -131,6 +131,37 @@ footer.site{border-top:1px solid var(--line);padding:40px 0 90px;margin-top:20px
 footer.site .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 @media(max-width:640px){ footer.site .cols{grid-template-columns:1fr} }
 </style>
+<!-- Google Ads — tag global (gtag.js) AW-1861893954 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-1861893954"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'AW-1861893954');
+/* Conversão "Contato para Whatsapp" (AW-1861893954/1DToCL68-scdEMLFma5F):
+   dispara SOMENTE no clique em links de WhatsApp (wa.me) e no botão do
+   calendário (#calWa, que também aponta para o wa.me quando habilitado) —
+   nunca no carregamento da página. Um único listener delegado no documento
+   garante um só disparo por clique; a marca no próprio evento impede
+   qualquer disparo duplicado para o mesmo clique. */
+(function(){
+  document.addEventListener('click', function(ev){
+    if(ev.__waConversionFired) return;
+    var t = ev.target;
+    var a = (t && t.closest) ? t.closest('a') : null;
+    if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('wa.me') === -1) return;
+    if(a.classList.contains('disabled') || a.getAttribute('aria-disabled') === 'true') return;
+    ev.__waConversionFired = true;
+    gtag('event', 'conversion', {
+      'send_to': 'AW-1861893954/1DToCL68-scdEMLFma5F',
+      'value': 1.0,
+      'currency': 'BRL'
+    });
+  }, false);
+})();
+</script>
 </head>
 <body>
 

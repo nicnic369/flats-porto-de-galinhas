@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-P7R9P2JD');</script>
+<!-- End Google Tag Manager -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
@@ -471,39 +474,11 @@ footer.site a{color:var(--ink)}
   setTimeout(rescan, 2500);
 })();
 </script>
-<!-- Google Ads — tag global (gtag.js) AW-1861893954 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-1861893954"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){ dataLayer.push(arguments); }
-gtag('js', new Date());
-gtag('config', 'AW-1861893954');
-/* Conversão "Contato para Whatsapp" (AW-1861893954/1DToCL68-scdEMLFma5F):
-   dispara SOMENTE no clique em links de WhatsApp (wa.me) e no botão do
-   calendário (#calWa, que também aponta para o wa.me quando habilitado) —
-   nunca no carregamento da página. Um único listener delegado no documento
-   garante um só disparo por clique; a marca no próprio evento impede
-   qualquer disparo duplicado para o mesmo clique. */
-(function(){
-  document.addEventListener('click', function(ev){
-    if(ev.__waConversionFired) return;
-    var t = ev.target;
-    var a = (t && t.closest) ? t.closest('a') : null;
-    if(!a) return;
-    var href = a.getAttribute('href') || '';
-    if(href.indexOf('wa.me') === -1) return;
-    if(a.classList.contains('disabled') || a.getAttribute('aria-disabled') === 'true') return;
-    ev.__waConversionFired = true;
-    gtag('event', 'conversion', {
-      'send_to': 'AW-1861893954/1DToCL68-scdEMLFma5F',
-      'value': 1.0,
-      'currency': 'BRL'
-    });
-  }, false);
-})();
-</script>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P7R9P2JD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <div class="promo-strip">💰 <b>Reserva direta = 5% OFF sobre o preço deste site</b> — sem taxas de plataforma. <a href="https://wa.me/5581992310470?text=Ol%C3%A1!%20Quero%20reservar%20direto%20com%205%25%20OFF%20um%20flat%20em%20Porto%20de%20Galinhas." target="_blank" rel="noopener">Quero o desconto →</a></div>
 

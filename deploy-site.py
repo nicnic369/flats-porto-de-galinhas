@@ -56,9 +56,9 @@ REMOTE_PREFIX = "src/.vercel/output/static/"
 # Markers that prove the live site serves the current local files.
 # (Update these when the tide table changes; they are only used for the
 # post-deploy live check, never to modify the site.)
-HOME_MUST_CONTAIN = ["GTM-P7R9P2JD"]
-HOME_MUST_NOT_CONTAIN = ["AW-1861893954"]
-GUIDE_MUST_CONTAIN = ["GTM-P7R9P2JD"]
+HOME_MUST_CONTAIN = ["Pacote fechado de Réveillon", "13h51"]
+HOME_MUST_NOT_CONTAIN = ["Janeiro — sob consulta"]
+GUIDE_MUST_CONTAIN = ["Atualizado em 15/12/2026"]
 
 POLL_TIMEOUT_S = 300
 POLL_INTERVAL_S = 10

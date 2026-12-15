@@ -334,7 +334,7 @@ header.site{position:sticky;top:0;z-index:60;background:color-mix(in srgb, var(-
 .fest h2 em{color:var(--gold-soft);font-style:normal}
 .fest .sec-head p{color:#c6d3d8}
 .fest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-@media(max-width:900px){ .fest-grid{grid-template-columns:1fr} }
+@media(max-width:900px){ .fest-grid{grid-template-columns:1fr !important} }
 .fest-card{background:var(--navy-2);border:1px solid rgba(231,207,138,.45);border-top:4px solid var(--gold);border-radius:16px;padding:26px 24px;display:flex;flex-direction:column;gap:12px}
 .fest-card .fest-tag{align-self:flex-start;background:var(--gold);color:#231a02;font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
 .fest-card h3{font-size:1.5rem;color:#fff}
@@ -473,6 +473,38 @@ footer.site a{color:var(--ink)}
   setTimeout(rescan, 800);
   setTimeout(rescan, 2500);
 })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LodgingBusiness",
+  "name": "Premium Flats Makambira Residence — Centro de Porto de Galinhas",
+  "description": "Flats 303 e 309 no Makambira Residence, centro de Porto de Galinhas, a 3 min a pé da praia, 2 piscinas, sauna, garagem privativa, até 6 pessoas. Check-in a partir das 14h e check-out até às 11h45.",
+  "url": "https://flats-porto-de-galinhas.vercel.app/",
+  "telephone": "+55 81 99231-0470",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua Doutor Manoel Uchôa, Makambira Residence",
+    "addressLocality": "Porto de Galinhas, Ipojuca",
+    "addressRegion": "PE",
+    "postalCode": "55590-000",
+    "addressCountry": "BR"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.94",
+    "bestRating": "5",
+    "reviewCount": "134"
+  },
+  "amenityFeature": [
+    {"@type": "LocationFeatureSpecification", "name": "2 piscinas"},
+    {"@type": "LocationFeatureSpecification", "name": "Sauna"},
+    {"@type": "LocationFeatureSpecification", "name": "Garagem privativa"},
+    {"@type": "LocationFeatureSpecification", "name": "Ar-condicionado na sala e no quarto"},
+    {"@type": "LocationFeatureSpecification", "name": "Cozinha completa"},
+    {"@type": "LocationFeatureSpecification", "name": "Wi-Fi"}
+  ]
+}
 </script>
 </head>
 <body>
@@ -619,7 +651,7 @@ footer.site a{color:var(--ink)}
             <h3>Flat 309 — até 6 pessoas</h3>
             <p style="margin:0;background:#fdf6dd;border:1px solid var(--gold);color:#5c4a05;border-radius:10px;padding:10px 12px;font-weight:600">🏆 Preferido dos hóspedes no Airbnb — entre os 10% melhores de Porto de Galinhas</p>
             <p>37 m² com sala integrada, varanda, cozinha completa e Smart TV com streaming. Limpeza, check-in e comunicação com nota máxima dos hóspedes.</p>
-            <div class="specs"><span>37 m²</span><span>Até 6 hóspedes</span><span>1 banheiro + lavabo</span><span>Crianças bem-vindas</span><span>Check-out 11h45</span></div>
+            <div class="specs"><span>37 m²</span><span>Até 6 hóspedes</span><span>1 banheiro</span><span>Crianças bem-vindas</span><span>Check-out 11h45</span></div>
             <div class="scoregrid">
               <div><span>Limpeza</span><b>5,0</b></div>
               <div><span>Check-in</span><b>5,0</b></div>
@@ -794,24 +826,31 @@ footer.site a{color:var(--ink)}
     </div>
   </section>
 
-  <!-- DATAS DISPONÍVEIS — SOB CONSULTA -->
-  <section class="fest" id="datas" aria-label="Datas disponíveis em janeiro e em feriados, sob consulta">
+  <!-- RÉVEILLON E JANEIRO — PACOTE FECHADO E CONDIÇÃO PROGRESSIVA -->
+  <section class="fest" id="datas" aria-label="Réveillon em pacote fechado e janeiro com condição progressiva">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker">Disponibilidade · Sob consulta</p>
-        <h2>Temos datas disponíveis em <span class="script">feriados</span> — consulte-nos</h2>
-        <p>Temos datas disponíveis em feriados. Consulte-nos. Ainda tem datas disponíveis em Janeiro — sob consulta. Fale no WhatsApp, consulte as datas dos flats 303 e 309 e garanta a sua direto com o anfitrião, com <strong style="color:#fff">5% OFF sobre o preço deste site</strong> e sem taxas de plataforma.</p>
+        <p class="kicker">🎆 Réveillon e janeiro</p>
+        <h2>Réveillon em Porto de Galinhas, a <span class="script">3 min a pé</span> da praia</h2>
+        <p>Pacote fechado de Réveillon nos Flats 303 e 309, Makambira Residence, centro de Porto de Galinhas. 2 piscinas, até 6 pessoas, check-out 11h45, Superhost 4,94 (134 avaliações). Datas do pacote e condição direta no WhatsApp — quem chama primeiro garante.</p>
       </div>
-      <div style="max-width:720px;margin:0 auto">
+      <div class="fest-grid" style="grid-template-columns:repeat(2,1fr)">
         <article class="fest-card">
-          <span class="fest-tag">📅 Feriados · Sob consulta</span>
-          <h3>Datas disponíveis em <span class="script">feriados</span></h3>
-          <p><b>Temos datas disponíveis em feriados. Consulte-nos.</b> Fale no WhatsApp, informe quantas pessoas são e o feriado que você procura, e o anfitrião consulta as datas disponíveis nos flats 303 e 309 para você. Ainda tem datas disponíveis em Janeiro — sob consulta.</p>
-          <div class="fest-flats"><span>Flat 303 · sob consulta</span><span>Flat 309 · sob consulta</span></div>
-          <a class="btn btn-wa" href="https://wa.me/5581992310470?text=Ol%C3%A1!%20Quero%20consultar%20as%20datas%20dispon%C3%ADveis%20em%20feriados%20nos%20flats%20(303%20e%20309)%20em%20Porto%20de%20Galinhas." target="_blank" rel="noopener">Consultar no WhatsApp · 5% OFF</a>
+          <span class="fest-tag">🎆 Réveillon · Pacote fechado</span>
+          <h3>Virada do ano no <span class="script">centro</span> de Porto</h3>
+          <p><b>Pacote fechado nos Flats 303 e 309.</b> Centro de Porto de Galinhas, a 3 min a pé da praia, com 2 piscinas, sauna e garagem privativa. Até 6 pessoas e check-out 11h45, sem pressa no primeiro dia do ano.</p>
+          <div class="fest-flats"><span>Flat 303 · pacote fechado</span><span>Flat 309 · pacote fechado</span></div>
+          <a class="btn btn-wa" href="https://wa.me/5581992310470?text=Ol%C3%A1!%20Quero%20informa%C3%A7%C3%B5es%20sobre%20o%20pacote%20fechado%20de%20R%C3%A9veillon%20nos%20flats%20(303%20e%20309)%20em%20Porto%20de%20Galinhas." target="_blank" rel="noopener">Consultar o Réveillon no WhatsApp</a>
+        </article>
+        <article class="fest-card">
+          <span class="fest-tag">🌴 Janeiro · Condição progressiva</span>
+          <h3>Janeiro com condição <span class="script">progressiva</span></h3>
+          <p><b>Janeiro: condição especial progressiva a partir da 3ª diária na reserva direta.</b> Quanto mais dias você fica, melhor a condição — direto com o anfitrião no WhatsApp, sem taxas de plataforma.</p>
+          <div class="fest-flats"><span>Flat 303 · até 5 pessoas</span><span>Flat 309 · até 6 pessoas</span></div>
+          <a class="btn btn-wa" href="https://wa.me/5581992310470?text=Ol%C3%A1!%20Quero%20consultar%20as%20datas%20de%20janeiro%20e%20a%20condi%C3%A7%C3%A3o%20progressiva%20nos%20flats%20(303%20e%20309)%20em%20Porto%20de%20Galinhas." target="_blank" rel="noopener">Consultar janeiro no WhatsApp</a>
         </article>
       </div>
-      <p class="fest-note">Quem chama primeiro, garante. O desconto de 5% vale só na reserva direta pelo WhatsApp, sobre o total exibido neste site. <a href="#disponibilidade" style="color:#e7cf8a;font-weight:600">Escolha o flat e consulte suas datas no WhatsApp ↓</a></p>
+      <p class="fest-note">Quem chama primeiro, garante. Datas e condições do pacote de Réveillon e de janeiro são passadas direto no WhatsApp. <a href="#disponibilidade" style="color:#e7cf8a;font-weight:600">Escolha o flat e consulte suas datas no WhatsApp ↓</a></p>
     </div>
   </section>
 
@@ -849,7 +888,7 @@ footer.site a{color:var(--ink)}
       <div class="sec-head">
         <p class="kicker">Calendário · Disponibilidade</p>
         <h2>Escolha suas datas e feche no <span class="script">WhatsApp</span></h2>
-        <p>Selecione o flat, toque no dia de chegada e no dia de saída e informe quantos hóspedes são. Os dias riscados já estão ocupados no Airbnb ou na Booking.com. Ao fechar as datas, você vai direto para o WhatsApp do anfitrião com a pergunta pronta. <strong>Ainda tem datas disponíveis em Janeiro — sob consulta</strong>, e <strong>temos datas disponíveis em feriados — consulte-nos</strong>.</p>
+        <p>Selecione o flat, toque no dia de chegada e no dia de saída e informe quantos hóspedes são. Os dias riscados já estão ocupados no Airbnb ou na Booking.com. Ao fechar as datas, você vai direto para o WhatsApp do anfitrião com a pergunta pronta. <strong>Réveillon em pacote fechado e janeiro com condição progressiva a partir da 3ª diária</strong> na reserva direta.</p>
       </div>
       <div class="cal-card">
         <div class="cal-controls">
@@ -1376,7 +1415,7 @@ var ES_MAP = {
 "🏆 Preferido dos hóspedes no Airbnb — entre os 10% melhores de Porto de Galinhas":"🏆 Preferido de los huéspedes en Airbnb — entre el 10% mejor de Porto de Galinhas",
 "37 m² com sala integrada, varanda, cozinha completa e Smart TV com streaming. Limpeza, check-in e comunicação com nota máxima dos hóspedes.":"37 m² con living integrado, balcón, cocina completa y Smart TV con streaming. Limpieza, check-in y comunicación con nota máxima de los huéspedes.",
 "Até 6 hóspedes":"Hasta 6 huéspedes",
-"1 banheiro + lavabo":"1 baño + toilette",
+"1 banheiro":"1 baño",
 "Crianças bem-vindas":"Niños bienvenidos",
 "Limpeza":"Limpieza",
 "Comunicação":"Comunicación",
@@ -1484,17 +1523,34 @@ var ES_MAP = {
 "Disponibilidade · Sob consulta":"Disponibilidad · A consultar",
 "Temos datas disponíveis em":"Tenemos fechas disponibles en",
 "— consulte-nos":"— consúltanos",
-"Temos datas disponíveis em feriados. Consulte-nos. Ainda tem datas disponíveis em Janeiro — sob consulta. Fale no WhatsApp, consulte as datas dos flats 303 e 309 e garanta a sua direto com o anfitrião, com":"Tenemos fechas disponibles en feriados. Consúltanos. Todavía hay fechas disponibles en enero — a consultar. Escríbenos por WhatsApp, consulta las fechas de los flats 303 y 309 y asegura la tuya directo con el anfitrión, con",
 "e sem taxas de plataforma.":"y sin tasas de plataforma.",
 "📅 Feriados · Sob consulta":"📅 Feriados · A consultar",
 "Datas disponíveis em":"Fechas disponibles en",
 "Temos datas disponíveis em feriados. Consulte-nos.":"Tenemos fechas disponibles en feriados. Consúltanos.",
-"Fale no WhatsApp, informe quantas pessoas são e o feriado que você procura, e o anfitrião consulta as datas disponíveis nos flats 303 e 309 para você. Ainda tem datas disponíveis em Janeiro — sob consulta.":"Escríbenos por WhatsApp, dinos cuántas personas son y el feriado que buscas, y el anfitrión consulta las fechas disponibles en los flats 303 y 309 para ti. Todavía hay fechas disponibles en enero — a consultar.",
-"Flat 303 · sob consulta":"Flat 303 · a consultar",
-"Flat 309 · sob consulta":"Flat 309 · a consultar",
 "Consultar no WhatsApp · 5% OFF":"Consultar por WhatsApp · 5% OFF",
 "Quem chama primeiro, garante. O desconto de 5% vale só na reserva direta pelo WhatsApp, sobre o total exibido neste site.":"Quien escribe primero, asegura su fecha. El descuento del 5% vale solo en la reserva directa por WhatsApp, sobre el total mostrado en este sitio.",
 "Escolha o flat e consulte suas datas no WhatsApp ↓":"Elige el flat y consulta tus fechas por WhatsApp ↓",
+"🎆 Réveillon e janeiro":"🎆 Año Nuevo y enero",
+"Réveillon em Porto de Galinhas, a":"Año Nuevo en Porto de Galinhas, a",
+"da praia":"de la playa",
+"Pacote fechado de Réveillon nos Flats 303 e 309, Makambira Residence, centro de Porto de Galinhas. 2 piscinas, até 6 pessoas, check-out 11h45, Superhost 4,94 (134 avaliações). Datas do pacote e condição direta no WhatsApp — quem chama primeiro garante.":"Paquete cerrado de Año Nuevo en los Flats 303 y 309, Makambira Residence, centro de Porto de Galinhas. 2 piscinas, hasta 6 personas, check-out 11h45, Superhost 4,94 (134 evaluaciones). Fechas del paquete y condición directa por WhatsApp — quien escribe primero asegura su fecha.",
+"🎆 Réveillon · Pacote fechado":"🎆 Año Nuevo · Paquete cerrado",
+"Virada do ano no":"Fin de año en el",
+"de Porto":"de Porto",
+"Pacote fechado nos Flats 303 e 309.":"Paquete cerrado en los Flats 303 y 309.",
+"Centro de Porto de Galinhas, a 3 min a pé da praia, com 2 piscinas, sauna e garagem privativa. Até 6 pessoas e check-out 11h45, sem pressa no primeiro dia do ano.":"Centro de Porto de Galinhas, a 3 min a pie de la playa, con 2 piscinas, sauna y garaje privado. Hasta 6 personas y check-out 11h45, sin apuro el primer día del año.",
+"Flat 303 · pacote fechado":"Flat 303 · paquete cerrado",
+"Flat 309 · pacote fechado":"Flat 309 · paquete cerrado",
+"Consultar o Réveillon no WhatsApp":"Consultar Año Nuevo por WhatsApp",
+"🌴 Janeiro · Condição progressiva":"🌴 Enero · Condición progresiva",
+"Janeiro com condição":"Enero con condición",
+"progressiva":"progresiva",
+"Janeiro: condição especial progressiva a partir da 3ª diária na reserva direta.":"Enero: condición especial progresiva a partir de la 3ª noche en la reserva directa.",
+"Quanto mais dias você fica, melhor a condição — direto com o anfitrião no WhatsApp, sem taxas de plataforma.":"Cuantos más días te quedas, mejor la condición — directo con el anfitrión por WhatsApp, sin tasas de plataforma.",
+"Consultar janeiro no WhatsApp":"Consultar enero por WhatsApp",
+"Quem chama primeiro, garante. Datas e condições do pacote de Réveillon e de janeiro são passadas direto no WhatsApp.":"Quien escribe primero, asegura su fecha. Las fechas y condiciones del paquete de Año Nuevo y de enero se pasan directo por WhatsApp.",
+"Réveillon em pacote fechado e janeiro com condição progressiva a partir da 3ª diária":"Año Nuevo en paquete cerrado y enero con condición progresiva a partir de la 3ª noche",
+"na reserva direta.":"en la reserva directa.",
 "Reserva direta":"Reserva directa",
 "Reserve":"Reserva",
 "direto":"directo",
@@ -1523,7 +1579,6 @@ var ES_MAP = {
 "Calendário · Disponibilidade":"Calendario · Disponibilidad",
 "Escolha suas datas e feche no":"Elige tus fechas y cierra en",
 "Selecione o flat, toque no dia de chegada e no dia de saída e informe quantos hóspedes são. Os dias riscados já estão ocupados no Airbnb ou na Booking.com. Ao fechar as datas, você vai direto para o WhatsApp do anfitrião com a pergunta pronta.":"Selecciona el flat, toca el día de llegada y el día de salida e indica cuántos huéspedes son. Los días tachados ya están ocupados en Airbnb o en Booking.com. Al cerrar las fechas, vas directo al WhatsApp del anfitrión con la pregunta lista.",
-"Ainda tem datas disponíveis em Janeiro — sob consulta":"Todavía hay fechas disponibles en enero — a consultar",
 ", e":", y",
 "temos datas disponíveis em feriados — consulte-nos":"tenemos fechas disponibles en feriados — consúltanos",
 "Qual flat?":"¿Qué flat?",

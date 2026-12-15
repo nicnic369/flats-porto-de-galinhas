@@ -344,6 +344,11 @@ header.site{position:sticky;top:0;z-index:60;background:color-mix(in srgb, var(-
 .fest-flats{display:flex;gap:8px;flex-wrap:wrap}
 .fest-flats span{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 13px;font-size:.9rem;font-weight:600}
 .fest-card .btn{margin-top:auto;justify-content:center}
+.fest-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+@media(max-width:900px){ .fest-gallery{grid-template-columns:repeat(2,1fr)} }
+.fest-gallery figure{margin:0;border:1px solid rgba(231,207,138,.45);border-radius:14px;overflow:hidden;background:var(--navy-2)}
+.fest-gallery img{width:100%;height:190px;object-fit:cover;display:block}
+.fest-gallery figcaption{padding:10px 14px;font-size:.92rem;color:#d8e2e6}
 .fest-note{margin:22px 0 0;color:#c6d3d8;font-size:.98rem;text-align:center}
 .fest-note b{color:var(--gold-soft)}
 
@@ -849,6 +854,14 @@ footer.site a{color:var(--ink)}
           <div class="fest-flats"><span>Flat 303 · até 5 pessoas</span><span>Flat 309 · até 6 pessoas</span></div>
           <a class="btn btn-wa" href="https://wa.me/5581992310470?text=Ol%C3%A1!%20Quero%20consultar%20as%20datas%20de%20janeiro%20e%20a%20condi%C3%A7%C3%A3o%20progressiva%20nos%20flats%20(303%20e%20309)%20em%20Porto%20de%20Galinhas." target="_blank" rel="noopener">Consultar janeiro no WhatsApp</a>
         </article>
+      </div>
+      <div class="fest-gallery" aria-label="Fotos internas dos Flats 303 e 309">
+        <figure><img src="assets/img-004.jpg" alt="Sala do Flat 309 com mesa de jantar, girassóis, sofá azul e TV com streaming" loading="lazy" /><figcaption>Sala do Flat 309</figcaption></figure>
+        <figure><img src="assets/img-010.jpg" alt="Sala ampla do Flat 303 com ar-condicionado, luminárias de palha, TV e cozinha ao fundo" loading="lazy" /><figcaption>Sala do Flat 303</figcaption></figure>
+        <figure><img src="assets/img-015.jpg" alt="Quarto do Flat 309 com cama de casal, cabeceira azul e enxoval branco" loading="lazy" /><figcaption>Quarto do Flat 309</figcaption></figure>
+        <figure><img src="assets/img-017.jpg" alt="Quarto do Flat 303 com cama de casal arrumada e ar-condicionado" loading="lazy" /><figcaption>Quarto do Flat 303</figcaption></figure>
+        <figure><img src="assets/img-020.jpg" alt="Cozinha completa do Flat 309 com fogão, geladeira e bancada de granito" loading="lazy" /><figcaption>Cozinha do Flat 309</figcaption></figure>
+        <figure><img src="assets/img-023.jpg" alt="Cozinha equipada do Flat 303 com fogão, geladeira e armários verdes" loading="lazy" /><figcaption>Cozinha do Flat 303</figcaption></figure>
       </div>
       <p class="fest-note">Quem chama primeiro, garante. Datas e condições do pacote de Réveillon e de janeiro são passadas direto no WhatsApp. <a href="#disponibilidade" style="color:#e7cf8a;font-weight:600">Escolha o flat e consulte suas datas no WhatsApp ↓</a></p>
     </div>
@@ -1531,6 +1544,12 @@ var ES_MAP = {
 "Quem chama primeiro, garante. O desconto de 5% vale só na reserva direta pelo WhatsApp, sobre o total exibido neste site.":"Quien escribe primero, asegura su fecha. El descuento del 5% vale solo en la reserva directa por WhatsApp, sobre el total mostrado en este sitio.",
 "Escolha o flat e consulte suas datas no WhatsApp ↓":"Elige el flat y consulta tus fechas por WhatsApp ↓",
 "🎆 Réveillon e janeiro":"🎆 Año Nuevo y enero",
+"Cozinha do Flat 303":"Cocina del Flat 303",
+"Cozinha do Flat 309":"Cocina del Flat 309",
+"Quarto do Flat 303":"Dormitorio del Flat 303",
+"Quarto do Flat 309":"Dormitorio del Flat 309",
+"Sala do Flat 303":"Living del Flat 303",
+"Sala do Flat 309":"Living del Flat 309",
 "Réveillon em Porto de Galinhas, a":"Año Nuevo en Porto de Galinhas, a",
 "da praia":"de la playa",
 "Pacote fechado de Réveillon nos Flats 303 e 309, Makambira Residence, centro de Porto de Galinhas. 2 piscinas, até 6 pessoas, check-out 11h45, Superhost 4,94 (134 avaliações). Datas do pacote e condição direta no WhatsApp — quem chama primeiro garante.":"Paquete cerrado de Año Nuevo en los Flats 303 y 309, Makambira Residence, centro de Porto de Galinhas. 2 piscinas, hasta 6 personas, check-out 11h45, Superhost 4,94 (134 evaluaciones). Fechas del paquete y condición directa por WhatsApp — quien escribe primero asegura su fecha.",

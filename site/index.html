@@ -419,6 +419,10 @@ footer.site a{color:var(--ink)}
     if(raw.indexOf("google") > -1) return "Google";
     if(raw.indexOf("instagram") > -1 || raw === "ig" || raw.indexOf("insta") > -1) return "Instagram";
     if(raw.indexOf("facebook") > -1 || raw === "fb") return "Facebook";
+    if(raw.indexOf("tiktok") > -1) return "TikTok";
+    if(raw.indexOf("whatsapp") > -1) return "WhatsApp";
+    if(raw.indexOf("airbnb") > -1) return "Airbnb";
+    if(raw.indexOf("booking") > -1) return "Booking";
     return "";
   }
   function applyRaw(raw){
@@ -437,8 +441,8 @@ footer.site a{color:var(--ink)}
   };
   window.__waSuffix = function(lang){
     var label = window.UTM_LABEL || "";
-    if(!label) return lang === "es" ? " Vine por el sitio." : " Vim pelo site.";
-    return lang === "es" ? " Vine por " + label + "." : " Vim pelo " + label + ".";
+    if(!label) return lang === "es" ? " Vine por el sitio. [SITE]" : " Vim pelo site. [SITE]";
+    return lang === "es" ? " Vine por " + label + ". [SITE-" + label + "]" : " Vim pelo " + label + ". [SITE-" + label + "]";
   };
   window.__applyWaSource = function(href, lang){
     if(!href || href.indexOf("wa.me") === -1) return href;
@@ -446,7 +450,7 @@ footer.site a{color:var(--ink)}
       var u = new URL(href);
       var txt = u.searchParams.get("text");
       if(!txt) return href;
-      if(txt.indexOf("Vim pelo ") > -1 || txt.indexOf("Vine por ") > -1) return href;
+      if(txt.indexOf("[SITE") > -1 || txt.indexOf("Vim pelo ") > -1 || txt.indexOf("Vine por ") > -1) return href;
       txt = txt.replace(/\s+$/, "") + window.__waSuffix(lang);
       u.searchParams.set("text", txt);
       return u.toString();
@@ -455,7 +459,7 @@ footer.site a{color:var(--ink)}
         var m = href.match(/text=([^&]*)/);
         if(!m) return href;
         var pt = decodeURIComponent(m[1]);
-        if(pt.indexOf("Vim pelo ") > -1 || pt.indexOf("Vine por ") > -1) return href;
+        if(pt.indexOf("[SITE") > -1 || pt.indexOf("Vim pelo ") > -1 || pt.indexOf("Vine por ") > -1) return href;
         pt = pt.replace(/\s+$/, "") + window.__waSuffix(lang);
         return href.replace(/text=[^&]*/, "text=" + encodeURIComponent(pt));
       }catch(e2){ return href; }
@@ -1851,6 +1855,119 @@ document.querySelectorAll("[data-setlang]").forEach(function(b){
   }
   if(document.readyState === "complete") arm();
   else window.addEventListener("load", arm);
+})();
+</script>
+<script>
+/* ---- Medição Premium Flats (dataLayer/GTM) ----
+   Eventos para GA4 via GTM-P7R9P2JD, sem alterar links nem a conversão
+   existente do Google Ads. UTMs padrão: utm_source, utm_medium,
+   utm_campaign, utm_content e utm_term. A origem fica na sessão para
+   atribuir cliques posteriores; o marcador [SITE-Origem] vai no WhatsApp. */
+(function(){
+  window.dataLayer = window.dataLayer || [];
+  var params;
+  try{ params = new URLSearchParams(window.location.search); }catch(e){ params = new URLSearchParams(); }
+  function clean(v){ return String(v || "").trim().slice(0,120); }
+  var attribution = {};
+  ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){
+    attribution[k] = clean(params.get(k));
+  });
+  if(!attribution.utm_source && window.UTM_SOURCE) attribution.utm_source = clean(window.UTM_SOURCE);
+  attribution.traffic_source_label = window.UTM_LABEL || (attribution.utm_source ? attribution.utm_source : "Direto");
+  attribution.has_gclid = params.has("gclid");
+  attribution.has_fbclid = params.has("fbclid");
+  attribution.landing_page = window.location.pathname;
+  attribution.referrer_host = "";
+  try{ if(document.referrer) attribution.referrer_host = new URL(document.referrer).hostname; }catch(e){}
+  try{
+    var saved = JSON.parse(sessionStorage.getItem("premium_flats_attribution") || "null");
+    if(saved && !attribution.utm_source && !attribution.has_gclid && !attribution.has_fbclid){
+      attribution = saved;
+    }else{
+      sessionStorage.setItem("premium_flats_attribution", JSON.stringify(attribution));
+    }
+  }catch(e){}
+  window.__premiumFlatsAttribution = attribution;
+  function push(eventName, extra){
+    var payload = {event:eventName, page_path:window.location.pathname, page_title:document.title};
+    Object.keys(attribution).forEach(function(k){ payload[k] = attribution[k]; });
+    if(extra) Object.keys(extra).forEach(function(k){ payload[k] = extra[k]; });
+    window.dataLayer.push(payload);
+  }
+  window.__premiumFlatsTrack = push;
+  push("premium_flats_page_view", {language:window.LANG || "pt"});
+
+  function sectionOf(el){
+    var sec = el && el.closest ? el.closest("section[id], main[id], header, footer") : null;
+    if(!sec) return el && el.classList && el.classList.contains("wa-float") ? "botao_flutuante" : "pagina";
+    return sec.id || sec.tagName.toLowerCase();
+  }
+  function flatOf(text){
+    if(/309/.test(text || "")) return "309";
+    if(/303/.test(text || "")) return "303";
+    return "ambos";
+  }
+  document.addEventListener("click", function(e){
+    var a = e.target.closest ? e.target.closest("a[href]") : null;
+    if(a && a.href.indexOf("wa.me/") > -1){
+      var txt = clean(a.textContent).replace(/\s+/g," ");
+      var marker = "";
+      try{ marker = (new URL(a.href).searchParams.get("text") || "").match(/\[SITE(?:-[^\]]+)?\]/); }catch(err){}
+      push("whatsapp_click", {
+        link_text:txt,
+        link_location:sectionOf(a),
+        flat:flatOf(txt + " " + a.href),
+        whatsapp_marker:marker ? marker[0] : "[SITE]",
+        is_calendar:a.id === "calWa"
+      });
+      return;
+    }
+    if(a && (a.getAttribute("href") === "#todas-avaliacoes" || a.getAttribute("data-nav") === "reviews")){
+      push("view_reviews", {link_location:sectionOf(a), reviews_view:"todas"});
+      return;
+    }
+    var slide = e.target.closest ? e.target.closest("[data-carousel] .slide") : null;
+    if(slide){
+      var img = slide.querySelector("img");
+      push("photo_open", {photo_alt:clean(img && img.alt), link_location:"fotos"});
+      return;
+    }
+    var carBtn = e.target.closest ? e.target.closest("[data-carousel] .prev, [data-carousel] .next, [data-carousel] .car-dots button") : null;
+    if(carBtn){ push("photo_carousel_interaction", {link_location:"fotos"}); return; }
+    var day = e.target.closest ? e.target.closest("button.cal-day") : null;
+    if(day){
+      push("calendar_interaction", {action:"select_date", selected_date:day.getAttribute("data-date") || ""});
+      return;
+    }
+    var flatBtn = e.target.closest ? e.target.closest("#calFlatPicker button[data-flat]") : null;
+    if(flatBtn){ push("calendar_interaction", {action:"select_flat", flat:flatBtn.getAttribute("data-flat")}); return; }
+    if(e.target.closest && e.target.closest("#calPrev")){ push("calendar_interaction", {action:"previous_month"}); return; }
+    if(e.target.closest && e.target.closest("#calNext")){ push("calendar_interaction", {action:"next_month"}); }
+  }, true);
+  var guests = document.getElementById("calGuests");
+  if(guests) guests.addEventListener("change", function(){
+    push("calendar_interaction", {action:"select_guests", guests:Number(guests.value || 0)});
+  });
+
+  var seen = {};
+  function observe(id, eventName, extra){
+    var el = document.getElementById(id);
+    if(!el || seen[id]) return;
+    if(!("IntersectionObserver" in window)){ seen[id]=true; push(eventName, extra || {}); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting && entry.intersectionRatio >= 0.25 && !seen[id]){
+          seen[id] = true;
+          push(eventName, extra || {});
+          io.disconnect();
+        }
+      });
+    }, {threshold:[0.25]});
+    io.observe(el);
+  }
+  observe("avaliacoes", "view_reviews", {reviews_view:"destaques"});
+  observe("fotos", "view_photos", {});
+  observe("disponibilidade", "view_calendar", {});
 })();
 </script>
 </body>

@@ -182,17 +182,17 @@ footer.site .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 <h2>Tábua de marés</h2>
 <p>As piscinas naturais só aparecem na maré baixa. A tabela abaixo mostra as marés dos próximos 30 dias e a melhor janela para o passeio de jangada — 1h30 antes e depois da baixa-mar da manhã, quando a maré está abaixo de 0,6 m.</p>
 <div class="tide-today">
-  <p class="kicker">Hoje · terça-feira, 15/12/2026</p>
-  <h3>Maré de hoje, <span class="script">piscinas naturais</span></h3>
-  <p class="tide-big">Baixa-mar às 13h51 (0,78 m) · janela das piscinas: 12h21 às 15h21 · avaliação: Ruim · lua crescente</p>
-  <p>Preia-mar às 07h49 (1,75 m) e às 20h02 (1,88 m) · segunda baixa-mar às 01h36 (0,63 m).</p>
+  <p class="kicker" id="tide-today-kicker">Tábua de marés · 15/12/2026 a 13/01/2027</p>
+  <h3 id="tide-today-title">Marés e <span class="script">piscinas naturais</span></h3>
+  <p class="tide-big" id="tide-today-main">Consulte na tabela abaixo a baixa-mar e a janela das piscinas do dia da sua visita.</p>
+  <p id="tide-today-extra">A janela indicada é de 1h30 antes a 1h30 depois da baixa-mar.</p>
 </div>
 <table class="tide-table">
   <thead>
     <tr><th>Dia</th><th>Baixa-mar (manhã)</th><th>Janela das piscinas</th><th>Preia-mar</th><th>Baixa-mar (noite)</th></tr>
   </thead>
   <tbody>
-    <tr class="today"><td>15/12 · ter</td><td>13h51 · 0,8 m</td><td>12h21 – 15h21</td><td>07h49 · 1,8 m<br />20h02 · 1,9 m</td><td>01h36 · 0,6 m</td></tr>
+    <tr><td>15/12 · ter</td><td>13h51 · 0,8 m</td><td>12h21 – 15h21</td><td>07h49 · 1,8 m<br />20h02 · 1,9 m</td><td>01h36 · 0,6 m</td></tr>
     <tr><td>16/12 · qua</td><td>14h51 · 0,8 m</td><td>13h21 – 16h21</td><td>08h46 · 1,7 m<br />21h01 · 1,8 m</td><td>02h27 · 0,7 m</td></tr>
     <tr><td>17/12 · qui</td><td>15h59 · 0,8 m</td><td>14h29 – 17h29</td><td>09h49 · 1,7 m<br />22h02 · 1,8 m</td><td>03h29 · 0,7 m</td></tr>
     <tr><td>18/12 · sex</td><td>17h04 · 0,8 m</td><td>15h34 – 18h34</td><td>10h55 · 1,7 m<br />23h08 · 1,9 m</td><td>04h36 · 0,7 m</td></tr>
@@ -294,7 +294,7 @@ footer.site .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
   <img src="../assets/img-047.jpg" alt="Fachada do Makambira Residence vista da rua, com a placa do condomínio" loading="lazy" />
   <figcaption><b>Chegando ao Makambira.</b> A fachada do condomínio, no centro de Porto de Galinhas, no prédio das Lojas Americanas.</figcaption>
 </figure>
-<p>Os flats 303 e 309 ficam no Makambira Residence, no centro, a 3 min a pé da praia: 1 quarto, sala, cozinha completa, varanda com rede e ar-condicionado na sala e no quarto. O Flat 303 acomoda até 5 pessoas e o Flat 309, até 6. O condomínio tem 2 piscinas — uma no térreo e uma na cobertura — sauna, churrasqueira, brinquedoteca, academia e garagem privativa. Check-in digital, check-out às 11h45. Crianças são bem-vindas; pets não são aceitos.</p>
+<p>Os flats 303 e 309 ficam no Makambira Residence, no centro, a 3 min a pé da praia: 1 quarto, sala, cozinha completa, varanda com rede e ar-condicionado na sala e no quarto. O Flat 303 acomoda até 5 pessoas e o Flat 309, até 6. O condomínio tem 2 piscinas — uma no térreo e uma na cobertura — sauna, churrasqueira, brinquedoteca e garagem privativa. Check-in digital, check-out às 11h45. Crianças são bem-vindas; pets não são aceitos.</p>
 <figure class="guide-photo">
   <img src="../assets/img-004.jpg" alt="Sala do Flat 309 com mesa de jantar posta, girassóis, sofá azul e TV" loading="lazy" />
   <figcaption><b>Por dentro do Flat 309.</b> Sala com mesa de jantar, sofá azul e TV — a mesma decoração caprichada dos dois flats.</figcaption>
@@ -323,5 +323,29 @@ footer.site .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
   </div>
 </footer>
 
+
+<script>
+(function () {
+  var now = new Date();
+  if (now < new Date(2026, 11, 15) || now > new Date(2027, 0, 13, 23, 59, 59)) return;
+  var dd = String(now.getDate()).padStart(2, "0");
+  var mm = String(now.getMonth() + 1).padStart(2, "0");
+  var key = dd + "/" + mm;
+  var rows = document.querySelectorAll(".tide-table tbody tr");
+  for (var i = 0; i < rows.length; i++) {
+    var cells = rows[i].querySelectorAll("td");
+    if (!cells.length || cells[0].textContent.indexOf(key) !== 0) continue;
+    rows[i].classList.add("today");
+    document.getElementById("tide-today-kicker").textContent = "Hoje · " + cells[0].textContent.trim() + "/" + now.getFullYear();
+    document.getElementById("tide-today-main").textContent =
+      "Baixa-mar: " + cells[1].textContent.trim() +
+      " · janela das piscinas: " + cells[2].textContent.trim();
+    document.getElementById("tide-today-extra").textContent =
+      "Preia-mar: " + cells[3].textContent.trim().replace(/\s+/g, " ") +
+      " · baixa-mar da noite: " + cells[4].textContent.trim() + ".";
+    break;
+  }
+})();
+</script>
 </body>
 </html>

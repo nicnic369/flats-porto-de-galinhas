@@ -1749,5 +1749,95 @@ document.querySelectorAll("[data-setlang]").forEach(function(b){
   b.addEventListener("click", function(){ setLang(b.getAttribute("data-setlang")); });
 });
 </script>
+<script>
+/* ---- Automatic scrolling de campanha: ?scroll=avaliacoes-fotos ----
+   Só roda com o parâmetro na URL do anúncio (ex.:
+   ?utm_source=instagram&scroll=avaliacoes-fotos). Sem o parâmetro, ou com
+   âncora (#secao) na URL, nada acontece: a visita orgânica fica intacta.
+   Roteiro: abre no topo, rola suave até as avaliações, pausa para leitura
+   e depois rola até as fotos do flat. Qualquer interação do visitante
+   (rolar, tocar, clicar ou tecla) cancela na hora e devolve o controle. */
+(function(){
+  try{
+    var params = new URLSearchParams(window.location.search);
+    if(params.get("scroll") !== "avaliacoes-fotos") return;
+    if(window.location.hash) return;
+  }catch(e){ return; }
+
+  var cancelled = false, finished = false, timers = [], raf = null;
+  var reduced = false;
+  try{ reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+
+  var EVENTS = ["wheel", "touchstart", "pointerdown", "keydown"];
+  function onInteract(){ cancel(); }
+  function listen(on){
+    EVENTS.forEach(function(name){
+      if(on) window.addEventListener(name, onInteract, {passive:true});
+      else window.removeEventListener(name, onInteract, {passive:true});
+    });
+  }
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+  function cancel(){
+    if(cancelled || finished) return;
+    cancelled = true;
+    timers.forEach(clearTimeout); timers = [];
+    if(raf) cancelAnimationFrame(raf);
+    /* Interrompe a rolagem suave em curso, parando onde está. */
+    try{ window.scrollTo({top: window.scrollY, behavior: "instant"}); }catch(e){}
+    listen(false);
+  }
+  function targetY(el){
+    var header = document.querySelector("header.site");
+    var offset = (header ? header.offsetHeight : 0) + 12;
+    return Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset);
+  }
+  function goTo(id, done){
+    var el = document.getElementById(id);
+    if(!el){ if(done) done(); return; }
+    window.scrollTo({top: targetY(el), behavior: reduced ? "instant" : "smooth"});
+    var started = Date.now();
+    (function check(){
+      if(cancelled) return;
+      /* Recalcula o destino: imagens carregando podem deslocar a seção. */
+      if(Math.abs(window.scrollY - targetY(el)) < 6 || Date.now() - started > 5000){
+        if(done) done();
+        return;
+      }
+      raf = requestAnimationFrame(check);
+    })();
+  }
+  function start(){
+    if(cancelled) return;
+    /* Posição restaurada pelo navegador: respeitar, não sequestrar. */
+    if(window.scrollY > 50) { listen(false); return; }
+    later(function(){
+      goTo("avaliacoes", function(){
+        /* Pausa de leitura nas avaliações antes de seguir para as fotos. */
+        later(function(){
+          goTo("fotos", function(){
+            finished = true;
+            listen(false);
+          });
+        }, 6000);
+      });
+    }, 1000);
+  }
+  listen(true);
+  function arm(){
+    if(document.hidden){
+      document.addEventListener("visibilitychange", function once(){
+        if(!document.hidden){
+          document.removeEventListener("visibilitychange", once);
+          start();
+        }
+      });
+    }else{
+      start();
+    }
+  }
+  if(document.readyState === "complete") arm();
+  else window.addEventListener("load", arm);
+})();
+</script>
 </body>
 </html>

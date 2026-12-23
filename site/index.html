@@ -121,6 +121,12 @@ header.site{position:sticky;top:0;z-index:60;background:color-mix(in srgb, var(-
 .hero-list li::before{content:"★";color:var(--gold);font-size:.95em;flex:none}
 @media(max-width:520px){ .hero-list{grid-template-columns:1fr} }
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:620px;margin-top:28px}
+.hero-choice a{justify-content:center;text-align:center}
+.hero-choice .btn-gold{grid-column:1/-1}
+@media(max-width:520px){.hero-choice{grid-template-columns:1fr}}
+.hero-rules{display:flex;flex-wrap:wrap;gap:8px 18px;max-width:620px;margin-top:16px;padding:13px 16px;border:1px solid rgba(255,255,255,.35);border-radius:14px;background:rgba(10,25,47,.55);color:#fff;font-size:.95rem;line-height:1.45}
+.hero-rules b{color:var(--gold)}
 .hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.55)}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
 .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(9,32,48,.55);border:1px solid rgba(255,255,255,.25);padding:8px 14px;border-radius:999px;font-size:.92rem;font-weight:500}
@@ -608,6 +614,14 @@ footer.site a{color:var(--ink)}
     },
     {
       "@type": "Question",
+      "name": "O residencial tem academia ou sala de jogos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. O Makambira Residence não tem academia nem sala de jogos. Tem 2 piscinas, sauna e brinquedoteca, e cada flat tem garagem privativa."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "É uma boa hospedagem em Porto de Galinhas para famílias?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -679,19 +693,26 @@ footer.site a{color:var(--ink)}
       <ul class="hero-list">
         <li>a 3 minutos a pé da praia</li>
         <li>2 piscinas</li>
-        <li>Até 6 pessoas</li>
+        <li>Flat 303 até 5 · Flat 309 até 6 pessoas</li>
         <li>Cozinha completa</li>
-        <li>Vaga privativa</li>
-        <li>Sauna e churrasqueira do condomínio*</li>
+        <li>Garagem privativa</li>
+        <li>Sauna e brinquedoteca</li>
       </ul>
-      <div class="hero-ctas">
-        <a class="btn btn-wa" href="https://wa.me/5581992310470?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20as%20datas%20dispon%C3%ADveis%20nos%20flats%20em%20Porto%20de%20Galinhas." target="_blank" rel="noopener">Reservar direto no WhatsApp · 5% OFF</a>
-        <a class="btn btn-gold" href="#disponibilidade">Consultar datas no WhatsApp</a>
-        <a class="btn btn-ghost" href="#flats">Conhecer os flats</a>
+      <div class="hero-ctas hero-choice" aria-label="Escolha o flat">
+        <a class="btn btn-wa" data-flat="303" data-location="hero" href="https://wa.me/5581992310470?text=Ol%C3%A1!%20Quero%20consultar%20o%20Flat%20303%20(at%C3%A9%205%20pessoas)%20em%20Porto%20de%20Galinhas." target="_blank" rel="noopener">Flat 303 · até 5 pessoas · WhatsApp</a>
+        <a class="btn btn-wa" data-flat="309" data-location="hero" href="https://wa.me/5581992310470?text=Ol%C3%A1!%20Quero%20consultar%20o%20Flat%20309%20(at%C3%A9%206%20pessoas)%20em%20Porto%20de%20Galinhas." target="_blank" rel="noopener">Flat 309 · até 6 pessoas · WhatsApp</a>
+        <a class="btn btn-gold" href="#disponibilidade">Consultar datas e disponibilidade</a>
       </div>
       <div class="hero-save">
         <span class="pct">−5%</span>
         <p><b>5% OFF sobre o preço que você vê aqui no site.</b></p>
+      </div>
+      <div class="hero-rules" aria-label="Horários e regras dos flats">
+        <span><b>Check-in</b> a partir das 14h</span>
+        <span><b>Check-out</b> até às 11h45</span>
+        <span><b>Energia incluída</b>, sem cobrança separada</span>
+        <span><b>Proibido visitas e festas</b></span>
+        <span>Ambos com <b>1,5 banheiro</b> (pia/tanque sem vaso sanitário)</span>
       </div>
       <div class="chips">
         <span class="chip">★ <b>4,96 de 5</b> Flat 309 no Airbnb · 70 avaliações</span>
@@ -1079,6 +1100,7 @@ footer.site a{color:var(--ink)}
       <details style="border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 12px;background:var(--card)"><summary style="font-weight:600;cursor:pointer">A energia é cobrada à parte?</summary><p style="margin:10px 0 0;color:var(--muted)">Não. A energia está incluída na hospedagem, sem cobrança separada.</p></details>
       <details style="border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 12px;background:var(--card)"><summary style="font-weight:600;cursor:pointer">Festas e visitas são permitidas?</summary><p style="margin:10px 0 0;color:var(--muted)">Não. Festas, eventos e visitas não são permitidos nos flats, em respeito ao condomínio e aos vizinhos.</p></details>
       <details style="border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 12px;background:var(--card)"><summary style="font-weight:600;cursor:pointer">Vocês têm flats no centro de Porto de Galinhas?</summary><p style="margin:10px 0 0;color:var(--muted)">Sim. Os dois flats ficam no Makambira Residence, no centro de Porto de Galinhas, com Americanas no térreo, padarias e supermercado a poucos passos e a praia a 3 min a pé.</p></details>
+      <details style="border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 12px;background:var(--card)"><summary style="font-weight:600;cursor:pointer">O residencial tem academia ou sala de jogos?</summary><p style="margin:10px 0 0;color:var(--muted)">Não. O Makambira Residence não tem academia nem sala de jogos. Tem 2 piscinas, sauna e brinquedoteca, e cada flat tem garagem privativa.</p></details>
       <details style="border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 12px;background:var(--card)"><summary style="font-weight:600;cursor:pointer">É uma boa hospedagem em Porto de Galinhas para famílias?</summary><p style="margin:10px 0 0;color:var(--muted)">Sim. Cada flat tem 1 quarto, 1,5 banheiro com pia/tanque para lavar roupas, cozinha completa, brinquedoteca no residencial e berço grátis sob pedido. Crianças são bem-vindas.</p></details>
     </div>
   </section>
@@ -1547,6 +1569,20 @@ var ES_MAP = {
 "Sauna e churrasqueira do condomínio*":"Sauna y parrilla del condominio*",
 "Sauna e churrasqueira*":"Sauna y parrilla*",
 "Reservar direto no WhatsApp · 5% OFF":"Reservar directo por WhatsApp · 5% OFF",
+"Flat 303 até 5 · Flat 309 até 6 pessoas":"Flat 303 hasta 5 · Flat 309 hasta 6 personas",
+"Garagem privativa":"Garaje privado",
+"Sauna e brinquedoteca":"Sauna y sala de juegos infantiles",
+"Flat 303 · até 5 pessoas · WhatsApp":"Flat 303 · hasta 5 personas · WhatsApp",
+"Flat 309 · até 6 pessoas · WhatsApp":"Flat 309 · hasta 6 personas · WhatsApp",
+"Consultar datas e disponibilidade":"Consultar fechas y disponibilidad",
+"a partir das 14h":"desde las 14h",
+"até às 11h45":"hasta las 11h45",
+"Energia incluída":"Energía incluida",
+", sem cobrança separada":", sin cargo separado",
+"Proibido visitas e festas":"Prohibidas visitas y fiestas",
+"Ambos com":"Ambos con",
+"1,5 banheiro":"1,5 baños",
+"(pia/tanque sem vaso sanitário)":"(pileta sin inodoro)",
 "Consultar datas no WhatsApp":"Consultar fechas por WhatsApp",
 "Conhecer os flats":"Conocer los flats",
 "5% OFF sobre o preço que você vê aqui no site.":"5% OFF sobre el precio que ves aquí en el sitio.",
@@ -2052,8 +2088,9 @@ document.querySelectorAll("[data-setlang]").forEach(function(b){
       try{ marker = (new URL(a.href).searchParams.get("text") || "").match(/\[SITE(?:-[^\]]+)?\]/); }catch(err){}
       push("whatsapp_click", {
         link_text:txt,
-        link_location:sectionOf(a),
-        flat:flatOf(txt + " " + a.href),
+        link_location:a.getAttribute("data-location") || sectionOf(a),
+        flat:a.getAttribute("data-flat") || flatOf(txt + " " + a.href),
+        origin:attribution.traffic_source_label || "Direto",
         whatsapp_marker:marker ? marker[0] : "[SITE]",
         is_calendar:a.id === "calWa"
       });

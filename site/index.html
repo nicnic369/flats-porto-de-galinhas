@@ -447,10 +447,12 @@ footer.site a{color:var(--ink)}
     if(raw) applyRaw(raw);
     return window.UTM_LABEL || "";
   };
-  window.__waSuffix = function(lang){
+  window.__waSuffix = function(lang, txt){
     var label = window.UTM_LABEL || "";
-    if(!label) return lang === "es" ? " Vine por el sitio. [SITE]" : " Vim pelo site. [SITE]";
-    return lang === "es" ? " Vine por " + label + ". [SITE-" + label + "]" : " Vim pelo " + label + ". [SITE-" + label + "]";
+    var flat = /309/.test(txt || "") ? "-309" : (/303/.test(txt || "") ? "-303" : "");
+    var marker = " [SITE-HOME" + flat + (label ? "-" + label : "") + "]";
+    if(!label) return (lang === "es" ? " Vine por el sitio." : " Vim pelo site.") + marker;
+    return (lang === "es" ? " Vine por " + label + " (sitio)." : " Vim pelo " + label + " (site).") + marker;
   };
   window.__applyWaSource = function(href, lang){
     if(!href || href.indexOf("wa.me") === -1) return href;
@@ -459,7 +461,7 @@ footer.site a{color:var(--ink)}
       var txt = u.searchParams.get("text");
       if(!txt) return href;
       if(txt.indexOf("[SITE") > -1 || txt.indexOf("Vim pelo ") > -1 || txt.indexOf("Vine por ") > -1) return href;
-      txt = txt.replace(/\s+$/, "") + window.__waSuffix(lang);
+      txt = txt.replace(/\s+$/, "") + window.__waSuffix(lang, txt);
       u.searchParams.set("text", txt);
       return u.toString();
     }catch(e){
@@ -468,7 +470,7 @@ footer.site a{color:var(--ink)}
         if(!m) return href;
         var pt = decodeURIComponent(m[1]);
         if(pt.indexOf("[SITE") > -1 || pt.indexOf("Vim pelo ") > -1 || pt.indexOf("Vine por ") > -1) return href;
-        pt = pt.replace(/\s+$/, "") + window.__waSuffix(lang);
+        pt = pt.replace(/\s+$/, "") + window.__waSuffix(lang, pt);
         return href.replace(/text=[^&]*/, "text=" + encodeURIComponent(pt));
       }catch(e2){ return href; }
     }
@@ -582,6 +584,14 @@ footer.site a{color:var(--ink)}
     },
     {
       "@type": "Question",
+      "name": "A energia é cobrada à parte?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. A energia está incluída na hospedagem, sem cobrança separada."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Festas e visitas são permitidas?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -636,6 +646,9 @@ footer.site a{color:var(--ink)}
       <a href="#inicio" data-nav="home" class="active">Início</a>
       <a href="#selo" style="color:var(--gold);font-weight:700">★ Top 10%</a>
       <a href="#flats">Os flats</a>
+      <a href="/flat-303-porto-de-galinhas/">Flat 303</a>
+      <a href="/flat-309-porto-de-galinhas/">Flat 309</a>
+      <a href="/makambira-residence-porto-de-galinhas/">Makambira</a>
       <a href="#avaliacoes">Avaliações</a>
       <a href="#fotos">Fotos</a>
       <a href="#disponibilidade">Disponibilidade</a>
@@ -661,10 +674,10 @@ footer.site a{color:var(--ink)}
       <p class="hero-eyebrow">Flats 303 &amp; 309 · Makambira Residence</p>
       <h1><span class="h-serif">Centro de Porto de Galinhas</span><span class="h-script">Premium Flats</span></h1>
       <p class="hero-loc">Makambira Residence</p>
-      <p class="hero-tagline">Conforto, lazer e sofisticação a poucos passos <span class="script-inline">do mar.</span></p>
+      <p class="hero-tagline">Conforto, lazer e sofisticação a 3 minutos a pé <span class="script-inline">da praia.</span></p>
       <p class="hero-sub">Dois flats — 303 e 309 — no Makambira Residence, a 3 min a pé da praia.</p>
       <ul class="hero-list">
-        <li>a poucos passos do mar</li>
+        <li>a 3 minutos a pé da praia</li>
         <li>2 piscinas</li>
         <li>Até 6 pessoas</li>
         <li>Cozinha completa</li>
@@ -778,6 +791,7 @@ footer.site a{color:var(--ink)}
             <p style="margin:0;background:var(--sand);border-radius:8px;padding:10px 12px;font-size:.94rem"><strong>Booking.com:</strong> nota <b>9,9 — Exceptional</b> · 34 avaliações · Localização <b>10,0</b></p>
             <a class="btn btn-ghost" style="justify-content:center" href="https://www.booking.com/Pulse-DYxDHO" target="_blank" rel="noopener">Ver o 309 na Booking.com</a>
             <a class="btn btn-airbnb" style="justify-content:center" href="https://www.airbnb.com/h/flatcentroportodegalinhas309" target="_blank" rel="noopener">Ver o 309 no Airbnb</a>
+            <a class="btn btn-ghost" style="justify-content:center" href="/flat-309-porto-de-galinhas/">Página completa do Flat 309 →</a>
             <p class="save-note">O desconto é de <b>5% OFF sobre o preço deste site</b> na reserva direta. Nas plataformas, preço cheio + taxas.</p>
           </div>
         </article>
@@ -804,6 +818,7 @@ footer.site a{color:var(--ink)}
             <p style="margin:0;background:var(--sand);border-radius:8px;padding:10px 12px;font-size:.94rem"><strong>Booking.com:</strong> nota <b>10 — Exceptional</b> · Localização, limpeza e conforto <b>10,0</b></p>
             <a class="btn btn-ghost" style="justify-content:center" href="https://www.booking.com/Pulse-xL1IalP" target="_blank" rel="noopener">Ver o 303 na Booking.com</a>
             <a class="btn btn-airbnb" style="justify-content:center" href="https://www.airbnb.com/h/flatnocentroportodegalinhas303" target="_blank" rel="noopener">Ver o 303 no Airbnb</a>
+            <a class="btn btn-ghost" style="justify-content:center" href="/flat-303-porto-de-galinhas/">Página completa do Flat 303 →</a>
             <p class="save-note">O desconto é de <b>5% OFF sobre o preço deste site</b> na reserva direta. Nas plataformas, preço cheio + taxas.</p>
           </div>
         </article>
@@ -881,7 +896,7 @@ footer.site a{color:var(--ink)}
       <div class="sec-head">
         <p class="kicker">Por fora</p>
         <h2>O Makambira <span class="script">Residence</span></h2>
-        <p>Duas piscinas, cobertura com pôr do sol, sauna e o caminho da praia saindo do condomínio. A churrasqueira é do condomínio: uso conforme as regras e a disponibilidade do residencial — confirme as condições antes da reserva.</p>
+        <p>Duas piscinas, cobertura com pôr do sol, sauna e o caminho da praia saindo do condomínio. A churrasqueira é do condomínio: uso conforme as regras e a disponibilidade do residencial — confirme as condições antes da reserva. <a href="/makambira-residence-porto-de-galinhas/">Conheça o Makambira Residence →</a></p>
       </div>
       <div class="carousel carousel-ext" data-carousel data-interval="2000" aria-label="Fotos externas do condomínio">
         <div class="track">
@@ -1061,6 +1076,7 @@ footer.site a{color:var(--ink)}
       <details style="border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 12px;background:var(--card)"><summary style="font-weight:600;cursor:pointer">Quais são os horários de check-in e check-out?</summary><p style="margin:10px 0 0;color:var(--muted)">O check-in é a partir das 14h, com self check-in por reconhecimento facial, e o check-out é até às 11h45.</p></details>
       <details style="border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 12px;background:var(--card)"><summary style="font-weight:600;cursor:pointer">O flat tem piscina e garagem?</summary><p style="margin:10px 0 0;color:var(--muted)">Sim. O Makambira Residence tem 2 piscinas, sauna e brinquedoteca, e cada flat tem garagem privativa, cozinha completa e ar-condicionado na sala e no quarto.</p></details>
       <details style="border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 12px;background:var(--card)"><summary style="font-weight:600;cursor:pointer">Como reservo direto com desconto?</summary><p style="margin:10px 0 0;color:var(--muted)">Na reserva direta pelo WhatsApp oficial (81) 99231-0470 você garante 5% OFF sobre o preço deste site, sem taxas de plataforma.</p></details>
+      <details style="border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 12px;background:var(--card)"><summary style="font-weight:600;cursor:pointer">A energia é cobrada à parte?</summary><p style="margin:10px 0 0;color:var(--muted)">Não. A energia está incluída na hospedagem, sem cobrança separada.</p></details>
       <details style="border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 12px;background:var(--card)"><summary style="font-weight:600;cursor:pointer">Festas e visitas são permitidas?</summary><p style="margin:10px 0 0;color:var(--muted)">Não. Festas, eventos e visitas não são permitidos nos flats, em respeito ao condomínio e aos vizinhos.</p></details>
       <details style="border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 12px;background:var(--card)"><summary style="font-weight:600;cursor:pointer">Vocês têm flats no centro de Porto de Galinhas?</summary><p style="margin:10px 0 0;color:var(--muted)">Sim. Os dois flats ficam no Makambira Residence, no centro de Porto de Galinhas, com Americanas no térreo, padarias e supermercado a poucos passos e a praia a 3 min a pé.</p></details>
       <details style="border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 12px;background:var(--card)"><summary style="font-weight:600;cursor:pointer">É uma boa hospedagem em Porto de Galinhas para famílias?</summary><p style="margin:10px 0 0;color:var(--muted)">Sim. Cada flat tem 1 quarto, 1,5 banheiro com pia/tanque para lavar roupas, cozinha completa, brinquedoteca no residencial e berço grátis sob pedido. Crianças são bem-vindas.</p></details>
@@ -1149,6 +1165,7 @@ footer.site a{color:var(--ink)}
     <div><b>Reservas</b><br />WhatsApp: <a href="https://wa.me/5581992310470?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20as%20datas%20dispon%C3%ADveis%20nos%20flats%20em%20Porto%20de%20Galinhas." target="_blank" rel="noopener">(81) 99231-0470</a><br />Reserva direta com 5% OFF sobre o preço deste site<br />Também estamos no Airbnb e na Booking.com</div>
     <div><b>Anfitrião</b><br />Nicácio Jr · Superhost há 5 anos<br />Instagram: <a href="https://www.instagram.com/flatscentroportodegalinhas" target="_blank" rel="noopener">@flatscentroportodegalinhas</a></div>
     <div><b>Guia de Porto de Galinhas</b><br /><a href="/guia/">Piscinas naturais, praias, onde comer no centro e a tábua de marés</a></div>
+    <div><b>Os flats e o residencial</b><br /><a href="/flat-303-porto-de-galinhas/">Flat 303 — até 5 pessoas</a><br /><a href="/flat-309-porto-de-galinhas/">Flat 309 — até 6 pessoas</a><br /><a href="/makambira-residence-porto-de-galinhas/">Makambira Residence</a></div>
   </div>
 </footer>
 
@@ -1438,7 +1455,7 @@ document.getElementById("lightbox").addEventListener("click", function(e){ if(e.
         summary.innerHTML = 'Flat <b>' + flat + '</b> · ' + fmt(checkIn) + ' → ' + fmt(checkOut) + ' · <b>' + n + (n === 1 ? ' noite' : ' noites') + '</b> · ' + guests + (guests === 1 ? ' hóspede' : ' hóspedes') + ' — toque no botão e pergunte ao anfitrião.';
         var msg = 'Olá! Gostaria de saber se o Flat ' + flat + ' está disponível nas datas ' + fmt(checkIn) + ' a ' + fmt(checkOut) + ' (' + n + (n === 1 ? ' noite' : ' noites') + '), para ' + guests + (guests === 1 ? ' hóspede.' : ' hóspedes.');
       }
-      waBtn.setAttribute('href', 'https://wa.me/5581992310470?text=' + encodeURIComponent(msg + (window.__waSuffix ? window.__waSuffix(ES() ? 'es' : 'pt') : '')));
+      waBtn.setAttribute('href', 'https://wa.me/5581992310470?text=' + encodeURIComponent(msg + (window.__waSuffix ? window.__waSuffix(ES() ? 'es' : 'pt', msg) : '')));
       waBtn.classList.remove('disabled'); waBtn.removeAttribute('aria-disabled');
     } else if(checkIn){
       summary.innerHTML = ES() ? 'Flat <b>' + flat + '</b> · llegada el <b>' + fmt(checkIn) + '</b> — ahora toca el día de salida.' : 'Flat <b>' + flat + '</b> · chegada em <b>' + fmt(checkIn) + '</b> — agora toque no dia de saída.';
@@ -1520,10 +1537,10 @@ var ES_MAP = {
 "Todas as avaliações":"Todas las reseñas",
 "Tábua de marés":"Tabla de mareas",
 "Guia":"Guía",
-"Conforto, lazer e sofisticação a poucos passos":"Comodidad, ocio y sofisticación a pocos pasos",
+"Conforto, lazer e sofisticação a 3 minutos a pé":"Comodidad, ocio y sofisticación a 3 minutos a pie",
 "do mar.":"del mar.",
 "Dois flats — 303 e 309 — no Makambira Residence, a 3 min a pé da praia.":"Dos flats — 303 y 309 — en el Makambira Residence, a 3 min a pie de la playa.",
-"a poucos passos do mar":"a pocos pasos del mar",
+"a 3 minutos a pé da praia":"a 3 minutos a pie de la playa",
 "Até 6 pessoas":"Hasta 6 personas",
 "Cozinha completa":"Cocina completa",
 "Vaga privativa":"Cochera privada",

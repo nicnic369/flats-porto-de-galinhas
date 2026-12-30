@@ -1,33 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://flats-porto-de-galinhas.vercel.app/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://flats-porto-de-galinhas.vercel.app/assets/piscina-terreo-makambira-residence-guarda-sol-predio-fundo-001.jpg</image:loc>
+      <image:title>Piscina do térreo do Makambira Residence</image:title>
+      <image:caption>Piscina do térreo do Makambira Residence, no centro de Porto de Galinhas</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://flats-porto-de-galinhas.vercel.app/flat-303-porto-de-galinhas/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://flats-porto-de-galinhas.vercel.app/assets/sala-flat-303-tv-sofa-decoracao-artesanal-005.jpg</image:loc>
+      <image:title>Sala do Flat 303</image:title>
+      <image:caption>Sala do Flat 303 no Makambira Residence, centro de Porto de Galinhas</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://flats-porto-de-galinhas.vercel.app/flat-309-porto-de-galinhas/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://flats-porto-de-galinhas.vercel.app/assets/sala-flat-309-mesa-jantar-girassois-sofa-azul-004.jpg</image:loc>
+      <image:title>Sala do Flat 309</image:title>
+      <image:caption>Sala do Flat 309 no Makambira Residence, centro de Porto de Galinhas</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://flats-porto-de-galinhas.vercel.app/makambira-residence-porto-de-galinhas/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://flats-porto-de-galinhas.vercel.app/assets/piscina-terreo-makambira-residence-guarda-sol-predio-fundo-001.jpg</image:loc>
+      <image:title>Piscina do Makambira Residence</image:title>
+      <image:caption>Piscina do térreo do Makambira Residence, centro de Porto de Galinhas</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://flats-porto-de-galinhas.vercel.app/guia/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://flats-porto-de-galinhas.vercel.app/assets/vista-aerea-makambira-residence-piscina-mar-porto-de-galinhas-044.jpg</image:loc>
+      <image:title>Vista aérea do Makambira Residence</image:title>
+      <image:caption>Vista aérea do Makambira Residence com piscina, jardim e o mar de Porto de Galinhas ao fundo</image:caption>
+    </image:image>
   </url>
 </urlset>
